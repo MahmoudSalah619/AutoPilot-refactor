@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import styles from './styles.module.css';
 import { Layout, Menu, Typography, Avatar, theme } from 'antd';
 import {
     FormOutlined,
@@ -9,7 +10,8 @@ import {
     BellOutlined,
     CustomerServiceOutlined,
     InfoCircleOutlined,
-    HeartOutlined
+    HeartOutlined,
+    HomeOutlined
 } from '@ant-design/icons';
 
 const { Sider } = Layout;
@@ -24,63 +26,60 @@ export default function Sidebar() {
         <Sider
             width={288}
             theme="light"
-            style={{
-                height: '100vh',
-                position: 'sticky',
-                top: 0,
-                left: 0,
-                overflow: 'auto',
-                borderRight: '1px solid #f0f0f0',
-                display: 'flex',
-                flexDirection: 'column',
-            }}
+            className={styles.sider}
         >
-            <div style={{ padding: '32px' }}>
+            <div className={styles.sidebarContainer}>
                 {/* Logo */}
-                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', color: colorPrimary, marginBottom: '40px' }}>
-                    <DashboardOutlined style={{ fontSize: '30px' }} />
-                    <Title level={4} style={{ margin: 0, fontWeight: 'bold' }}>AutoPilot</Title>
+                <div className={styles.logoContainer} style={{ color: colorPrimary }}>
+                    <DashboardOutlined className={styles.logoIcon} />
+                    <Title level={4} className={styles.logoText}>AutoPilot</Title>
                 </div>
 
                 {/* Maintenance Menu */}
-                <div style={{ marginBottom: '48px' }}>
-                    <Text type="secondary" style={{ fontSize: '12px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '1px', padding: '0 12px', display: 'block', marginBottom: '16px' }}>
+                <div className={styles.menuContainer}>
+                    <Text type="secondary" className={styles.sectionTitle}>
                         Maintenance
                     </Text>
                     <Menu
                         mode="inline"
                         defaultSelectedKeys={['1']}
-                        style={{ borderRight: 0 }}
+                        className={styles.menu}
                         items={[
+                            {
+                                key: '0',
+                                icon: <HomeOutlined />,
+                                label: 'Dashboard',
+                                className: styles.menuItem,
+                            },
                             {
                                 key: '1',
                                 icon: <FormOutlined />,
                                 label: 'Maintenance Log',
-                                style: { borderRadius: '12px', fontWeight: 500, margin: '4px 0' }
+                                className: styles.menuItem,
                             },
                             {
                                 key: '2',
                                 icon: <DashboardOutlined />,
                                 label: 'Gas Consumption',
-                                style: { borderRadius: '12px', fontWeight: 500, margin: '4px 0' }
+                                className: styles.menuItem,
                             },
                             {
                                 key: '3',
                                 icon: <WarningOutlined />,
                                 label: 'Error Guide',
-                                style: { borderRadius: '12px', fontWeight: 500, margin: '4px 0' }
+                                className: styles.menuItem,
                             },
                             {
                                 key: '4',
                                 icon: <FolderOpenOutlined />,
                                 label: 'Vehicle Documents',
-                                style: { borderRadius: '12px', fontWeight: 500, margin: '4px 0' }
+                                className: styles.menuItem,
                             },
                             {
                                 key: '5',
                                 icon: <BellOutlined />,
                                 label: 'Service Reminders',
-                                style: { borderRadius: '12px', fontWeight: 500, margin: '4px 0' }
+                                className: styles.menuItem,
                             },
                         ]}
                     />
@@ -88,30 +87,30 @@ export default function Sidebar() {
 
                 {/* Support Menu */}
                 <div>
-                    <Text type="secondary" style={{ fontSize: '12px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '1px', padding: '0 12px', display: 'block', marginBottom: '16px' }}>
+                    <Text type="secondary" className={styles.sectionTitle}>
                         Support
                     </Text>
                     <Menu
                         mode="inline"
-                        style={{ borderRight: 0 }}
+                        className={styles.menu}
                         items={[
                             {
                                 key: '6',
                                 icon: <CustomerServiceOutlined />,
                                 label: 'Contact Us',
-                                style: { borderRadius: '12px', fontWeight: 500, margin: '4px 0' }
+                                className: styles.menuItem,
                             },
                             {
                                 key: '7',
                                 icon: <InfoCircleOutlined />,
                                 label: 'About Us',
-                                style: { borderRadius: '12px', fontWeight: 500, margin: '4px 0' }
+                                className: styles.menuItem,
                             },
                             {
                                 key: '8',
                                 icon: <HeartOutlined />,
                                 label: 'Donate',
-                                style: { borderRadius: '12px', fontWeight: 500, margin: '4px 0' }
+                                className: styles.menuItem,
                             },
                         ]}
                     />
@@ -119,11 +118,11 @@ export default function Sidebar() {
             </div>
 
             {/* User Footer Bottom Element attached within Sider content directly acting like flex-1 bottom */}
-            <div style={{ marginTop: 'auto', padding: '32px', borderTop: '1px solid #f0f0f0', display: 'flex', alignItems: 'center', gap: '12px' }}>
-                <Avatar size={40} style={{ backgroundColor: 'rgba(236, 91, 19, 0.2)', color: colorPrimary, fontWeight: 'bold' }}>JD</Avatar>
-                <div style={{ display: 'flex', flexDirection: 'column' }}>
-                    <Text strong style={{ fontSize: '14px' }}>Jane Doe</Text>
-                    <Text type="secondary" style={{ fontSize: '12px' }}>Pro Member</Text>
+            <div className={styles.footer}>
+                <Avatar size={40} className={styles.avatar} style={{ color: colorPrimary }}>JD</Avatar>
+                <div className={styles.userInfo}>
+                    <Text strong className={styles.userName}>Jane Doe</Text>
+                    <Text type="secondary" className={styles.userRole}>Pro Member</Text>
                 </div>
             </div>
         </Sider>

@@ -65,7 +65,7 @@ export default function LandingPage() {
                 <div style={{ padding: '96px 40px', maxWidth: '1400px', margin: '0 auto' }}>
                     <Row gutter={[48, 48]} align="middle">
                         <Col xs={24} lg={12}>
-                            <Space direction="vertical" size="large" style={{ width: '100%' }}>
+                            <Space orientation="vertical" size="large" style={{ width: '100%' }}>
                                 <Text strong style={{ color: '#ec5b13', letterSpacing: '2px', textTransform: 'uppercase' }}>
                                     AI-Powered Simplicity
                                 </Text>
