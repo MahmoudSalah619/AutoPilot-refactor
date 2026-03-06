@@ -1,0 +1,542 @@
+<!doctype html>
+
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>AutoPilot Zen - Gas Consumption</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#ec5b13",
+              "background-light": "#f8f6f6",
+              "background-dark": "#221610",
+            },
+            fontFamily: {
+              display: ["Public Sans", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        font-family: "Public Sans", sans-serif;
+      }
+      .chart-gradient {
+        background: linear-gradient(
+          180deg,
+          rgba(236, 91, 19, 0.1) 0%,
+          rgba(236, 91, 19, 0) 100%
+        );
+      }
+    </style>
+  </head>
+  <body
+    class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased"
+  >
+    <div class="flex min-h-screen">
+      <!-- Sidebar -->
+      <aside
+        class="w-64 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark flex flex-col fixed h-full z-20"
+      >
+        <div class="p-6 flex items-center gap-3">
+          <div
+            class="size-10 rounded-full bg-primary flex items-center justify-center text-white"
+          >
+            <span class="material-symbols-outlined">auto_awesome</span>
+          </div>
+          <div>
+            <h1 class="text-sm font-bold tracking-tight">AutoPilot Zen</h1>
+            <p class="text-[10px] text-slate-500 uppercase tracking-widest">
+              Drive Serene
+            </p>
+          </div>
+        </div>
+        <nav class="flex-1 px-4 py-4 space-y-1">
+          <a
+            class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors"
+            href="#"
+          >
+            <span class="material-symbols-outlined text-[20px]">dashboard</span>
+            <span class="text-sm font-medium">Dashboard</span>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2 bg-primary/10 text-primary rounded-xl transition-colors"
+            href="#"
+          >
+            <span class="material-symbols-outlined text-[20px]">gas_meter</span>
+            <span class="text-sm font-medium">Gas Consumption</span>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors"
+            href="#"
+          >
+            <span class="material-symbols-outlined text-[20px]">build</span>
+            <span class="text-sm font-medium">Maintenance</span>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors"
+            href="#"
+          >
+            <span class="material-symbols-outlined text-[20px]">settings</span>
+            <span class="text-sm font-medium">Settings</span>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors"
+            href="#"
+          >
+            <span class="material-symbols-outlined text-[20px]">person</span>
+            <span class="text-sm font-medium">Profile</span>
+          </a>
+        </nav>
+        <div class="p-4 mt-auto">
+          <button
+            class="w-full flex items-center justify-center gap-2 py-2.5 px-4 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-xl transition-all text-sm font-semibold"
+          >
+            <span class="material-symbols-outlined text-[18px]">logout</span>
+            Log Out
+          </button>
+        </div>
+      </aside>
+      <!-- Main Content -->
+      <main class="flex-1 ml-64 min-h-screen">
+        <!-- Header -->
+        <header
+          class="h-16 border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md sticky top-0 z-10 px-8 flex items-center justify-between"
+        >
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary"
+              >local_gas_station</span
+            >
+            <h2 class="text-base font-bold">Gas Consumption</h2>
+          </div>
+          <div class="flex items-center gap-6">
+            <div class="relative w-64">
+              <span
+                class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[20px]"
+                >search</span
+              >
+              <input
+                class="w-full pl-10 pr-4 py-1.5 bg-slate-100 dark:bg-slate-800 border-none rounded-xl text-sm focus:ring-1 focus:ring-primary/50 transition-all placeholder:text-slate-400"
+                placeholder="Search entries..."
+                type="text"
+              />
+            </div>
+            <div class="flex items-center gap-3">
+              <button
+                class="size-9 rounded-xl flex items-center justify-center bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-primary transition-colors"
+              >
+                <span class="material-symbols-outlined text-[20px]"
+                  >notifications</span
+                >
+              </button>
+              <div
+                class="size-9 rounded-full bg-slate-200 dark:bg-slate-700 border-2 border-white dark:border-slate-800 overflow-hidden shadow-sm"
+              >
+                <img
+                  class="w-full h-full object-cover"
+                  data-alt="User profile avatar portrait"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLpEkcUCmUfr2jtQ81z26QrJdAXGvHVrtKbs4uu1JstahUQKq4WSFPS-vkU0D2SYvtkDYtDGUjr2qL2awLP9d7cQW5idaO_80Ci_1FlL_3l8tNjPKT39YU9ZP-X5qkhGATwsBkjIX159TA3WkC_qRrrNj3EuY5bG5D1P99MBWcWLYiP5qpnUjFjGH7hmlLVm-wtHOZ9c8p6aACpDLGN0VJQr9ece8ZabDtHnp5nJviGAo6Lll_6RF9CSbyuTUccBS30rcj9Nzg0lyJ"
+                />
+              </div>
+            </div>
+          </div>
+        </header>
+        <div class="p-8 max-w-7xl mx-auto space-y-8">
+          <!-- Title Section -->
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h1
+                class="text-3xl font-black tracking-tight text-slate-900 dark:text-white"
+              >
+                Gas Consumption
+              </h1>
+              <div
+                class="flex items-center gap-2 mt-1 text-slate-500 dark:text-slate-400"
+              >
+                <span class="material-symbols-outlined text-[18px]"
+                  >electric_car</span
+                >
+                <p class="text-sm font-medium uppercase tracking-wider">
+                  Tesla Model 3 • Performance 2023
+                </p>
+              </div>
+            </div>
+            <div
+              class="flex items-center gap-3 bg-white dark:bg-slate-800 p-1.5 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700"
+            >
+              <button
+                class="px-4 py-1.5 text-xs font-bold uppercase tracking-widest bg-primary text-white rounded-lg shadow-sm"
+              >
+                Monthly
+              </button>
+              <button
+                class="px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+              >
+                Yearly
+              </button>
+            </div>
+          </div>
+          <!-- Stats & Input Section -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Add New Entry Card -->
+            <div
+              class="lg:col-span-1 bg-white dark:bg-slate-900 rounded-xl p-6 shadow-sm border border-slate-200 dark:border-slate-800"
+            >
+              <div class="flex items-center gap-3 mb-6">
+                <div
+                  class="size-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center"
+                >
+                  <span class="material-symbols-outlined">add_box</span>
+                </div>
+                <h3 class="font-bold text-lg">Add New Entry</h3>
+              </div>
+              <form class="space-y-5">
+                <div class="space-y-1.5">
+                  <label
+                    class="text-[11px] font-bold uppercase tracking-widest text-slate-500"
+                    >Date</label
+                  >
+                  <div class="relative">
+                    <span
+                      class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]"
+                      >calendar_today</span
+                    >
+                    <input
+                      class="w-full pl-10 pr-4 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:border-primary/50 focus:ring-0"
+                      type="date"
+                    />
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                  <div class="space-y-1.5">
+                    <label
+                      class="text-[11px] font-bold uppercase tracking-widest text-slate-500"
+                      >Km Driven</label
+                    >
+                    <input
+                      class="w-full px-4 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:border-primary/50 focus:ring-0"
+                      placeholder="0.0"
+                      type="number"
+                    />
+                  </div>
+                  <div class="space-y-1.5">
+                    <label
+                      class="text-[11px] font-bold uppercase tracking-widest text-slate-500"
+                      >Liters</label
+                    >
+                    <input
+                      class="w-full px-4 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:border-primary/50 focus:ring-0"
+                      placeholder="0.0"
+                      type="number"
+                    />
+                  </div>
+                </div>
+                <button
+                  class="w-full py-3 bg-primary hover:bg-primary/90 text-white rounded-xl font-bold text-sm shadow-lg shadow-primary/20 transition-all flex items-center justify-center gap-2"
+                  type="button"
+                >
+                  <span class="material-symbols-outlined text-[20px]"
+                    >check_circle</span
+                  >
+                  Add Entry
+                </button>
+              </form>
+            </div>
+            <!-- Chart Card -->
+            <div
+              class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-xl p-6 shadow-sm border border-slate-200 dark:border-slate-800"
+            >
+              <div class="flex items-center justify-between mb-8">
+                <div class="flex items-center gap-3">
+                  <div
+                    class="size-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center"
+                  >
+                    <span class="material-symbols-outlined">monitoring</span>
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-lg">Efficiency Trend</h3>
+                    <p class="text-xs text-slate-400">
+                      Average km/L over last 30 days
+                    </p>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <span
+                    class="text-2xl font-black text-slate-900 dark:text-white"
+                    >14.8</span
+                  >
+                  <span class="text-xs font-bold text-primary ml-1 uppercase"
+                    >km/L Avg</span
+                  >
+                </div>
+              </div>
+              <!-- SVG Chart Mockup -->
+              <div class="h-48 w-full relative">
+                <svg
+                  class="w-full h-full overflow-visible"
+                  preserveaspectratio="none"
+                  viewbox="0 0 400 100"
+                >
+                  <defs>
+                    <lineargradient id="grad" x1="0%" x2="0%" y1="0%" y2="100%">
+                      <stop
+                        offset="0%"
+                        style="stop-color: var(--primary); stop-opacity: 0.2"
+                      ></stop>
+                      <stop
+                        offset="100%"
+                        style="stop-color: var(--primary); stop-opacity: 0"
+                      ></stop>
+                    </lineargradient>
+                  </defs>
+                  <path
+                    d="M0,80 Q50,60 100,75 T200,40 T300,50 T400,20 V100 H0 Z"
+                    fill="url(#grad)"
+                  ></path>
+                  <path
+                    d="M0,80 Q50,60 100,75 T200,40 T300,50 T400,20"
+                    fill="none"
+                    stroke="#ec5b13"
+                    stroke-linecap="round"
+                    stroke-width="2.5"
+                  ></path>
+                  <!-- Dots -->
+                  <circle cx="100" cy="75" fill="#ec5b13" r="3"></circle>
+                  <circle cx="200" cy="40" fill="#ec5b13" r="3"></circle>
+                  <circle cx="300" cy="50" fill="#ec5b13" r="3"></circle>
+                  <circle
+                    cx="400"
+                    cy="20"
+                    fill="#ec5b13"
+                    r="4"
+                    stroke="white"
+                    stroke-width="2"
+                  ></circle>
+                </svg>
+                <div
+                  class="absolute bottom-[-24px] w-full flex justify-between text-[10px] font-bold text-slate-400 uppercase tracking-tighter"
+                >
+                  <span>Oct 01</span>
+                  <span>Oct 07</span>
+                  <span>Oct 14</span>
+                  <span>Oct 21</span>
+                  <span>Oct 30</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Table & Pro Tip Section -->
+          <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+            <!-- Consumption History Table -->
+            <div
+              class="lg:col-span-3 bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden"
+            >
+              <div
+                class="p-6 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between"
+              >
+                <h3 class="font-bold text-lg">Consumption History</h3>
+                <button
+                  class="text-xs font-bold uppercase tracking-widest text-primary hover:underline"
+                >
+                  Export CSV
+                </button>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left">
+                  <thead class="bg-slate-50 dark:bg-slate-800/50">
+                    <tr>
+                      <th
+                        class="px-6 py-4 text-[11px] font-bold uppercase tracking-widest text-slate-500"
+                      >
+                        Date
+                      </th>
+                      <th
+                        class="px-6 py-4 text-[11px] font-bold uppercase tracking-widest text-slate-500"
+                      >
+                        Kilometers
+                      </th>
+                      <th
+                        class="px-6 py-4 text-[11px] font-bold uppercase tracking-widest text-slate-500"
+                      >
+                        Liters
+                      </th>
+                      <th
+                        class="px-6 py-4 text-[11px] font-bold uppercase tracking-widest text-slate-500 text-right"
+                      >
+                        Efficiency
+                      </th>
+                      <th
+                        class="px-6 py-4 text-[11px] font-bold uppercase tracking-widest text-slate-500"
+                      ></th>
+                    </tr>
+                  </thead>
+                  <tbody
+                    class="divide-y divide-slate-100 dark:divide-slate-800"
+                  >
+                    <tr
+                      class="hover:bg-slate-50/80 dark:hover:bg-slate-800/30 transition-colors"
+                    >
+                      <td class="px-6 py-4 text-sm font-medium">
+                        Oct 28, 2023
+                      </td>
+                      <td class="px-6 py-4 text-sm">450 km</td>
+                      <td class="px-6 py-4 text-sm">31.2 L</td>
+                      <td
+                        class="px-6 py-4 text-sm font-bold text-primary text-right"
+                      >
+                        14.4 km/L
+                      </td>
+                      <td class="px-6 py-4 text-right">
+                        <button
+                          class="size-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-all"
+                        >
+                          <span class="material-symbols-outlined text-[18px]"
+                            >delete</span
+                          >
+                        </button>
+                      </td>
+                    </tr>
+                    <tr
+                      class="hover:bg-slate-50/80 dark:hover:bg-slate-800/30 transition-colors"
+                    >
+                      <td class="px-6 py-4 text-sm font-medium">
+                        Oct 15, 2023
+                      </td>
+                      <td class="px-6 py-4 text-sm">520 km</td>
+                      <td class="px-6 py-4 text-sm">34.0 L</td>
+                      <td
+                        class="px-6 py-4 text-sm font-bold text-primary text-right"
+                      >
+                        15.3 km/L
+                      </td>
+                      <td class="px-6 py-4 text-right">
+                        <button
+                          class="size-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-all"
+                        >
+                          <span class="material-symbols-outlined text-[18px]"
+                            >delete</span
+                          >
+                        </button>
+                      </td>
+                    </tr>
+                    <tr
+                      class="hover:bg-slate-50/80 dark:hover:bg-slate-800/30 transition-colors"
+                    >
+                      <td class="px-6 py-4 text-sm font-medium">
+                        Oct 02, 2023
+                      </td>
+                      <td class="px-6 py-4 text-sm">380 km</td>
+                      <td class="px-6 py-4 text-sm">26.5 L</td>
+                      <td
+                        class="px-6 py-4 text-sm font-bold text-primary text-right"
+                      >
+                        14.3 km/L
+                      </td>
+                      <td class="px-6 py-4 text-right">
+                        <button
+                          class="size-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-all"
+                        >
+                          <span class="material-symbols-outlined text-[18px]"
+                            >delete</span
+                          >
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <!-- Pro Tip Card -->
+            <div class="lg:col-span-1 space-y-6">
+              <div
+                class="bg-primary rounded-xl p-6 text-white shadow-xl shadow-primary/20 relative overflow-hidden group"
+              >
+                <span
+                  class="material-symbols-outlined absolute -right-4 -bottom-4 text-[120px] opacity-10 group-hover:scale-110 transition-transform"
+                  >lightbulb</span
+                >
+                <div class="relative z-10">
+                  <div
+                    class="size-10 rounded-lg bg-white/20 backdrop-blur-md flex items-center justify-center mb-4"
+                  >
+                    <span class="material-symbols-outlined"
+                      >tips_and_updates</span
+                    >
+                  </div>
+                  <h4 class="font-bold text-lg mb-2">Pro Tip</h4>
+                  <p class="text-sm leading-relaxed text-white/90">
+                    Maintaining a steady speed on highways can improve your
+                    efficiency by up to 15%. Activate Zen Cruise for optimal
+                    consumption.
+                  </p>
+                  <button
+                    class="mt-6 px-4 py-2 bg-white text-primary rounded-lg text-xs font-black uppercase tracking-widest hover:bg-slate-50 transition-colors"
+                  >
+                    Explore Zen
+                  </button>
+                </div>
+              </div>
+              <div
+                class="bg-white dark:bg-slate-900 rounded-xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm"
+              >
+                <h4
+                  class="text-[11px] font-black uppercase tracking-widest text-slate-400 mb-4"
+                >
+                  Quick Stats
+                </h4>
+                <div class="space-y-4">
+                  <div class="flex justify-between items-center">
+                    <span
+                      class="text-xs font-bold text-slate-600 dark:text-slate-400"
+                      >Total KM</span
+                    >
+                    <span class="text-sm font-black">12,450 km</span>
+                  </div>
+                  <div class="flex justify-between items-center">
+                    <span
+                      class="text-xs font-bold text-slate-600 dark:text-slate-400"
+                      >Total Liters</span
+                    >
+                    <span class="text-sm font-black">841.3 L</span>
+                  </div>
+                  <div
+                    class="w-full bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full mt-2 overflow-hidden"
+                  >
+                    <div
+                      class="bg-primary h-full w-[65%]"
+                      data-alt="Efficiency progress bar indicating usage"
+                    ></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

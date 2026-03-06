@@ -48,19 +48,19 @@ export default function Sidebar() {
                             {
                                 key: '0',
                                 icon: <HomeOutlined />,
-                                label: 'Dashboard',
+                                label: <Link href="/dashboard" style={{ color: 'inherit' }}>Dashboard</Link>,
                                 className: styles.menuItem,
                             },
                             {
                                 key: '1',
                                 icon: <FormOutlined />,
-                                label: 'Maintenance Log',
+                                label: <Link href="/maintenance-log" style={{ color: 'inherit' }}>Maintenance Log</Link>,
                                 className: styles.menuItem,
                             },
                             {
                                 key: '2',
                                 icon: <DashboardOutlined />,
-                                label: 'Gas Consumption',
+                                label: <Link href="/gas-consumption" style={{ color: 'inherit' }}>Gas Consumption</Link>,
                                 className: styles.menuItem,
                             },
                             {
@@ -78,7 +78,7 @@ export default function Sidebar() {
                             {
                                 key: '5',
                                 icon: <BellOutlined />,
-                                label: 'Service Reminders',
+                                label: <Link href="/service-reminders" style={{ color: 'inherit' }}>Service Reminders</Link>,
                                 className: styles.menuItem,
                             },
                         ]}
