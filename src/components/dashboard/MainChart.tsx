@@ -31,7 +31,7 @@ export default function MainChart({ data, title }: MainChartProps) {
                 {title}
             </Text>
 
-            <div style={{ height: `192px', width: '100%', borderBottom: '2px solid ${COLORS.background.subtle}`, borderLeft: `2px solid ${COLORS.background.subtle}`, position: 'relative' }}>
+            <div style={{ height: '192px', width: '100%', borderBottom: `2px solid ${COLORS.background.subtle}`, borderLeft: `2px solid ${COLORS.background.subtle}`, position: 'relative' }}>
                 <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={data} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                         <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={COLORS.background.muted} />
