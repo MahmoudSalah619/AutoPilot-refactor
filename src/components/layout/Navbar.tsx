@@ -5,6 +5,7 @@ import { Layout, Input, Space, Badge, Avatar, Button } from 'antd';
 import { SearchOutlined, BellOutlined } from '@ant-design/icons';
 import { useAuthStore } from '@/store/useAuthStore';
 import styles from './styles.module.css';
+import { COLORS } from '@/constants/colors';
 
 const { Header } = Layout;
 
@@ -26,7 +27,7 @@ export default function Navbar() {
 
             {/* Right Tools & User Info */}
             <div className={styles.rightTools}>
-                <Badge dot color="#ec5b13">
+                <Badge dot color={COLORS.primary}>
                     <Button
                         type="text"
                         icon={<BellOutlined className={styles.bellIcon} />}

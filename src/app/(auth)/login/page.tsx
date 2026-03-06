@@ -13,6 +13,7 @@ import {
 } from '@ant-design/icons';
 import { useAuthStore } from '@/store/useAuthStore';
 import loginBg from "@/../src/assets/login_bg.png";
+import { COLORS } from '@/constants/colors';
 
 const { Title, Text, Paragraph } = Typography;
 
@@ -73,7 +74,7 @@ export default function LoginPage() {
                                 justifyContent: 'center',
                                 width: '56px',
                                 height: '56px',
-                                backgroundColor: '#ec5b13',
+                                backgroundColor: COLORS.primary,
                                 color: 'white',
                                 borderRadius: '16px',
                                 boxShadow: '0 10px 15px -3px rgba(236, 91, 19, 0.3)'
@@ -108,7 +109,7 @@ export default function LoginPage() {
                                     style={{ marginBottom: '16px' }}
                                 >
                                     <Input
-                                        prefix={<MailOutlined style={{ color: '#94a3b8' }} />}
+                                        prefix={<MailOutlined style={{ color: COLORS.text.placeholder }} />}
                                         placeholder="name@company.com"
                                         size="large"
                                         style={{ borderRadius: '12px', padding: '12px 16px', backgroundColor: 'rgba(255, 255, 255, 0.5)' }}
@@ -119,7 +120,7 @@ export default function LoginPage() {
                                     label={
                                         <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', alignItems: 'center' }}>
                                             <Text strong style={{ color: '#334155' }}>Password</Text>
-                                            <a href="#" style={{ fontSize: '12px', fontWeight: 'bold', color: '#ec5b13' }}>Forgot password?</a>
+                                            <a href="#" style={{ fontSize: '12px', fontWeight: 'bold', color: COLORS.primary }}>Forgot password?</a>
                                         </div>
                                     }
                                     name="password"
@@ -127,7 +128,7 @@ export default function LoginPage() {
                                     style={{ marginBottom: '24px' }}
                                 >
                                     <Input.Password
-                                        prefix={<LockOutlined style={{ color: '#94a3b8' }} />}
+                                        prefix={<LockOutlined style={{ color: COLORS.text.placeholder }} />}
                                         placeholder="••••••••"
                                         size="large"
                                         iconRender={(visible) => (visible ? <EyeTwoTone /> : <EyeInvisibleOutlined />)}
@@ -143,7 +144,7 @@ export default function LoginPage() {
                                         loading={loading}
                                         block
                                         style={{
-                                            backgroundColor: '#ec5b13',
+                                            backgroundColor: COLORS.primary,
                                             height: '56px',
                                             borderRadius: '12px',
                                             fontWeight: 'bold',
@@ -155,7 +156,7 @@ export default function LoginPage() {
                                 </Form.Item>
                             </Form>
 
-                            <Divider style={{ margin: '8px 0', borderColor: '#e2e8f0', color: '#94a3b8', fontSize: '12px', textTransform: 'uppercase', letterSpacing: '2px', fontWeight: 'bold' }}>Or</Divider>
+                            <Divider style={{ margin: '8px 0', borderColor: COLORS.border.light, color: COLORS.text.placeholder, fontSize: '12px', textTransform: 'uppercase', letterSpacing: '2px', fontWeight: 'bold' }}>Or</Divider>
 
                             <Button
                                 size="large"
@@ -169,10 +170,10 @@ export default function LoginPage() {
 
                         {/* Footer */}
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-                            <Paragraph style={{ textAlign: 'center', color: '#64748b', margin: 0 }}>
-                                Don&apos;t have an account? <a href="#" style={{ color: '#ec5b13', fontWeight: 'bold' }}>Sign Up</a>
+                            <Paragraph style={{ textAlign: 'center', color: COLORS.text.muted, margin: 0 }}>
+                                Don&apos;t have an account? <a href="#" style={{ color: COLORS.primary, fontWeight: 'bold' }}>Sign Up</a>
                             </Paragraph>
-                            <div style={{ display: 'flex', justifyContent: 'center', gap: '16px', fontSize: '11px', fontWeight: 500, color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '1px' }}>
+                            <div style={{ display: 'flex', justifyContent: 'center', gap: '16px', fontSize: '11px', fontWeight: 500, color: COLORS.text.placeholder, textTransform: 'uppercase', letterSpacing: '1px' }}>
                                 <a href="#" style={{ color: 'inherit' }}>Privacy Policy</a>
                                 <span style={{ opacity: 0.3 }}>•</span>
                                 <a href="#" style={{ color: 'inherit' }}>Terms of Service</a>

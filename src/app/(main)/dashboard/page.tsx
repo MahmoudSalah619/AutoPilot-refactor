@@ -12,6 +12,7 @@ import {
 import { mockDashboardData } from '@/data/mockDashboard';
 import MetricCard from '@/components/dashboard/MetricCard';
 import MainChart from '@/components/dashboard/MainChart';
+import { COLORS } from '@/constants/colors';
 
 const { Title, Text, Paragraph } = Typography;
 
@@ -26,7 +27,7 @@ export default function DashboardPage() {
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'flex-end',
-                borderBottom: '1px solid #e2e8f0',
+                borderBottom: `1px solid ${COLORS.border.light}`,
                 paddingBottom: '24px',
                 flexWrap: 'wrap',
                 gap: '24px'
@@ -49,7 +50,7 @@ export default function DashboardPage() {
                     icon={<FormOutlined />}
                     size="large"
                     style={{
-                        backgroundColor: '#ec5b13',
+                        backgroundColor: COLORS.primary,
                         borderRadius: '12px',
                         height: '48px',
                         padding: '0 32px',
@@ -70,7 +71,7 @@ export default function DashboardPage() {
                     {/* Upcoming Maintenance */}
                     <div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '24px' }}>
-                            <CalendarOutlined style={{ color: '#ec5b13', fontSize: '20px' }} />
+                            <CalendarOutlined style={{ color: COLORS.primary, fontSize: '20px' }} />
                             <Title level={4} style={{ margin: 0, fontWeight: 'bold' }}>Upcoming Maintenance</Title>
                         </div>
 
@@ -102,7 +103,7 @@ export default function DashboardPage() {
                     {/* Recent Logs List */}
                     <div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '24px' }}>
-                            <HistoryOutlined style={{ color: '#94a3b8', fontSize: '20px' }} />
+                            <HistoryOutlined style={{ color: COLORS.text.placeholder, fontSize: '20px' }} />
                             <Title level={4} style={{ margin: 0, fontWeight: 'bold' }}>Recent Logs</Title>
                         </div>
 
@@ -110,10 +111,10 @@ export default function DashboardPage() {
                             {recentActivities.map((activity, index) => (
                                 <div key={activity.id} style={{
                                     padding: '20px',
-                                    backgroundColor: '#ffffff',
+                                    backgroundColor: COLORS.background.surface,
                                     borderRadius: '16px',
                                     boxShadow: '0 1px 2px 0 rgba(0, 0, 0, 0.05)',
-                                    border: '1px solid #f1f5f9',
+                                    border: `1px solid ${COLORS.background.muted}`,
                                     display: 'flex',
                                     alignItems: 'center',
                                     gap: '16px'
@@ -145,7 +146,7 @@ export default function DashboardPage() {
                         <Button
                             block
                             type="dashed"
-                            style={{ marginTop: '24px', height: '56px', borderRadius: '16px', fontWeight: 600, color: '#64748b' }}
+                            style={{ marginTop: '24px', height: '56px', borderRadius: '16px', fontWeight: 600, color: COLORS.text.muted }}
                         >
                             View Full History
                         </Button>
@@ -159,9 +160,9 @@ export default function DashboardPage() {
                         border: '1px solid rgba(236, 91, 19, 0.1)',
                         marginTop: '16px'
                     }}>
-                        <BulbOutlined style={{ color: '#ec5b13', fontSize: '24px', marginBottom: '12px' }} />
-                        <Title level={5} style={{ color: '#ec5b13', margin: 0, marginBottom: '8px', fontWeight: 'bold' }}>Pro Tip</Title>
-                        <Paragraph style={{ color: '#475569', fontSize: '12px', lineHeight: 1.6, margin: 0 }}>
+                        <BulbOutlined style={{ color: COLORS.primary, fontSize: '24px', marginBottom: '12px' }} />
+                        <Title level={5} style={{ color: COLORS.primary, margin: 0, marginBottom: '8px', fontWeight: 'bold' }}>Pro Tip</Title>
+                        <Paragraph style={{ color: COLORS.text.secondary, fontSize: '12px', lineHeight: 1.6, margin: 0 }}>
                             Rotating your tires every 8,000 km can extend their lifespan by up to 20%. You are 1,200 km away from your next rotation.
                         </Paragraph>
                     </div>

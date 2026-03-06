@@ -4,6 +4,7 @@ import React from 'react';
 import { Card, Typography, Space, Badge } from 'antd';
 import { SettingOutlined, ToolOutlined } from '@ant-design/icons';
 import { StatisticCard } from '@/types';
+import { COLORS } from '@/constants/colors';
 
 const { Title, Text } = Typography;
 
@@ -16,7 +17,7 @@ export default function MetricCard({ data }: MetricCardProps) {
     const colorType = isOverdue ? 'red' : 'blue';
 
     const iconStyle = {
-        color: isOverdue ? '#ef4444' : '#3b82f6',
+        color: isOverdue ? COLORS.error : COLORS.info,
         backgroundColor: isOverdue ? 'rgba(239, 68, 68, 0.1)' : 'rgba(59, 130, 246, 0.1)',
         padding: '8px',
         borderRadius: '8px',
@@ -27,7 +28,7 @@ export default function MetricCard({ data }: MetricCardProps) {
 
     const badgeStyle = {
         backgroundColor: isOverdue ? 'rgba(239, 68, 68, 0.1)' : 'rgba(59, 130, 246, 0.1)',
-        color: isOverdue ? '#ef4444' : '#3b82f6',
+        color: isOverdue ? COLORS.error : COLORS.info,
         fontSize: '10px',
         fontWeight: 'bold',
         textTransform: 'uppercase' as const,
@@ -41,7 +42,7 @@ export default function MetricCard({ data }: MetricCardProps) {
             bordered={false}
             style={{
                 borderRadius: '16px',
-                borderLeft: `4px solid ${isOverdue ? '#ef4444' : '#3b82f6'}`,
+                borderLeft: `4px solid ${isOverdue ? COLORS.error : COLORS.info}`,
                 boxShadow: '0 1px 2px 0 rgba(0, 0, 0, 0.05)'
             }}
             bodyStyle={{ padding: '24px' }}
