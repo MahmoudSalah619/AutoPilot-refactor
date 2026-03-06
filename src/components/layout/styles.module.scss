@@ -52,6 +52,13 @@
   border-radius: 12px !important;
   font-weight: 500 !important;
   margin: 4px 0 !important;
+  /* background-color: var(--color-primary);
+  color: white !important; */
+}
+.sidebarContainer :global(.ant-menu-item-selected) {
+  background-color: var(--color-primary) !important;
+  color: white !important;
+  font-weight: 600 !important;
 }
 
 .footer {

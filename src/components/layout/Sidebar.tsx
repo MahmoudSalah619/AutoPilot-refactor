@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import styles from './styles.module.css';
+import styles from './styles.module.scss';
 import { Layout, Menu, Typography, Avatar, theme } from 'antd';
 import {
     FormOutlined,

@@ -4,7 +4,7 @@ import React from 'react';
 import { Layout, Input, Space, Badge, Avatar, Button } from 'antd';
 import { SearchOutlined, BellOutlined } from '@ant-design/icons';
 import { useAuthStore } from '@/store/useAuthStore';
-import styles from './styles.module.css';
+import styles from './styles.module.scss';
 import { COLORS } from '@/constants/colors';
 
 const { Header } = Layout;

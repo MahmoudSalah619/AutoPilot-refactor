@@ -1,6 +1,31 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+
+  /* Brand colors */
+  --color-primary: #ec5b13;
+  --color-secondary: #0d9488;
+
+  /* State colors */
+  --color-info: #3b82f6;
+  --color-error: #ef4444;
+  --color-success: #10b981;
+
+  /* Backgrounds */
+  --color-bg-main: #f8f6f6;
+  --color-bg-surface: #ffffff;
+  --color-bg-subtle: #f8fafc;
+  --color-bg-muted: #f1f5f9;
+
+  /* Borders */
+  --color-border-default: #f0f0f0;
+  --color-border-light: #e2e8f0;
+
+  /* Typography */
+  --color-text-primary: #171717;
+  --color-text-secondary: #475569;
+  --color-text-muted: #64748b;
+  --color-text-placeholder: #94a3b8;
 }
 
 @media (prefers-color-scheme: dark) {
