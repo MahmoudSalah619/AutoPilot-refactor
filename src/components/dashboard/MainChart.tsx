@@ -16,9 +16,8 @@ interface MainChartProps {
 export default function MainChart({ data, title }: MainChartProps) {
     return (
         <Card
-            bordered={true}
+            variant="outlined"
             style={{ borderRadius: '24px', borderColor: COLORS.background.muted, boxShadow: '0 1px 2px 0 rgba(0, 0, 0, 0.05)' }}
-            bodyStyle={{ padding: '32px' }}
         >
             <Text style={{
                 fontSize: '14px',

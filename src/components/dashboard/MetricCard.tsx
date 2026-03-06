@@ -39,13 +39,12 @@ export default function MetricCard({ data }: MetricCardProps) {
 
     return (
         <Card
-            bordered={false}
+            variant="outlined"
             style={{
                 borderRadius: '16px',
                 borderLeft: `4px solid ${isOverdue ? COLORS.error : COLORS.info}`,
                 boxShadow: '0 1px 2px 0 rgba(0, 0, 0, 0.05)'
             }}
-            bodyStyle={{ padding: '24px' }}
         >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '16px' }}>
                 <div style={iconStyle}>

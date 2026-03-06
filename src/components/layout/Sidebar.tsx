@@ -42,7 +42,7 @@ export default function Sidebar() {
                     </Text>
                     <Menu
                         mode="inline"
-                        defaultSelectedKeys={['1']}
+                        defaultSelectedKeys={['0']}
                         className={styles.menu}
                         items={[
                             {
