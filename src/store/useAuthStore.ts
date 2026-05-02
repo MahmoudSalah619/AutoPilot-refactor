@@ -22,6 +22,24 @@ export const useAuthStore = create<AuthState>((set) => ({
             }
         });
     },
+    signup: async (credentials: any) => {
+        // Mock signup simulating API delay
+        await new Promise((resolve) => setTimeout(resolve, 800));
+
+        // Set a dummy cookie so middleware passes
+        document.cookie = "auth_token=mock_dummy_token; path=/";
+
+        set({
+            isAuthenticated: true,
+            user: {
+                id: 'user-' + Math.random().toString(36).substr(2, 9),
+                email: credentials?.email || 'newuser@example.com',
+                name: credentials?.name || 'New User',
+                role: 'user',
+                avatarUrl: 'https://xsgames.co/randomusers/avatar.php?g=pixel'
+            }
+        });
+    },
     logout: () => {
         // Wipe dummy cookie
         document.cookie = "auth_token=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";

@@ -171,7 +171,7 @@ export default function LoginPage() {
                         {/* Footer */}
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
                             <Paragraph style={{ textAlign: 'center', color: COLORS.text.muted, margin: 0 }}>
-                                Don&apos;t have an account? <a href="#" style={{ color: COLORS.primary, fontWeight: 'bold' }}>Sign Up</a>
+                                Don&apos;t have an account? <a href="/signup" style={{ color: COLORS.primary, fontWeight: 'bold' }}>Sign Up</a>
                             </Paragraph>
                             <div style={{ display: 'flex', justifyContent: 'center', gap: '16px', fontSize: '11px', fontWeight: 500, color: COLORS.text.placeholder, textTransform: 'uppercase', letterSpacing: '1px' }}>
                                 <a href="#" style={{ color: 'inherit' }}>Privacy Policy</a>

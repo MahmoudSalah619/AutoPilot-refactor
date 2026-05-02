@@ -13,6 +13,7 @@ export interface AuthState {
   isAuthenticated: boolean;
   user: User | null;
   login: (credentials: any) => Promise<void>; // Mock login action
+  signup: (credentials: any) => Promise<void>; // Mock signup action
   logout: () => void;
 }
 
