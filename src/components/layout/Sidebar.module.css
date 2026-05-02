@@ -1,0 +1,94 @@
+/* Sidebar Styles */
+.sider {
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  left: 0;
+  overflow: auto;
+  border-right: 1px solid var(--border-default);
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebarContainer {
+  padding: 32px;
+}
+
+.logoContainer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 40px;
+  color: var(--primary-color);
+}
+
+.logoIcon {
+  font-size: 30px;
+}
+
+.logoText {
+  margin: 0 !important;
+  font-weight: bold !important;
+}
+
+.menuContainer {
+  margin-bottom: 48px;
+}
+
+.sectionTitle {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 0 12px;
+  display: block;
+  margin-bottom: 16px;
+}
+
+.menu {
+  border-right: 0 !important;
+}
+
+.menuItem {
+  border-radius: 12px !important;
+  font-weight: 500 !important;
+  margin: 4px 0 !important;
+}
+
+.menuLink {
+    color: inherit !important;
+}
+
+.sidebarContainer :global(.ant-menu-item-selected) {
+  background-color: var(--primary-color) !important;
+  color: white !important;
+  font-weight: 600 !important;
+}
+
+.footer {
+  margin-top: auto;
+  padding: 32px;
+  border-top: 1px solid var(--border-default);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  font-weight: bold;
+  color: var(--primary-color) !important;
+  background-color: rgba(236, 91, 19, 0.2);
+}
+
+.userInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.userName {
+  font-size: 14px;
+}
+
+.userRole {
+  font-size: 12px;
+}

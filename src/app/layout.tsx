@@ -2,6 +2,8 @@ import React from 'react';
 import { AntdRegistry } from '@ant-design/nextjs-registry';
 import { ConfigProvider } from 'antd';
 import './globals.css';
+import './theme.css';
+
 
 export const metadata = {
   title: 'Next.js App',

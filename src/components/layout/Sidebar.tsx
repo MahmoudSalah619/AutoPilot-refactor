@@ -1,7 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import styles from './styles.module.scss';
-import { Layout, Menu, Typography, Avatar, theme } from 'antd';
+import { Layout, Menu, Typography, Avatar } from 'antd';
 import {
     FormOutlined,
     DashboardOutlined,
@@ -13,15 +12,12 @@ import {
     HeartOutlined,
     HomeOutlined
 } from '@ant-design/icons';
+import styles from './Sidebar.module.css';
 
 const { Sider } = Layout;
 const { Title, Text } = Typography;
 
 export default function Sidebar() {
-    const {
-        token: { colorBgContainer, colorPrimary, colorTextSecondary },
-    } = theme.useToken();
-
     return (
         <Sider
             width={288}
@@ -30,7 +26,7 @@ export default function Sidebar() {
         >
             <div className={styles.sidebarContainer}>
                 {/* Logo */}
-                <div className={styles.logoContainer} style={{ color: colorPrimary }}>
+                <div className={styles.logoContainer}>
                     <DashboardOutlined className={styles.logoIcon} />
                     <Title level={4} className={styles.logoText}>AutoPilot</Title>
                 </div>
@@ -48,19 +44,19 @@ export default function Sidebar() {
                             {
                                 key: '0',
                                 icon: <HomeOutlined />,
-                                label: <Link href="/dashboard" style={{ color: 'inherit' }}>Dashboard</Link>,
+                                label: <Link href="/dashboard" className={styles.menuLink}>Dashboard</Link>,
                                 className: styles.menuItem,
                             },
                             {
                                 key: '1',
                                 icon: <FormOutlined />,
-                                label: <Link href="/maintenance-log" style={{ color: 'inherit' }}>Maintenance Log</Link>,
+                                label: <Link href="/maintenance-log" className={styles.menuLink}>Maintenance Log</Link>,
                                 className: styles.menuItem,
                             },
                             {
                                 key: '2',
                                 icon: <DashboardOutlined />,
-                                label: <Link href="/gas-consumption" style={{ color: 'inherit' }}>Gas Consumption</Link>,
+                                label: <Link href="/gas-consumption" className={styles.menuLink}>Gas Consumption</Link>,
                                 className: styles.menuItem,
                             },
                             {
@@ -78,7 +74,7 @@ export default function Sidebar() {
                             {
                                 key: '5',
                                 icon: <BellOutlined />,
-                                label: <Link href="/service-reminders" style={{ color: 'inherit' }}>Service Reminders</Link>,
+                                label: <Link href="/service-reminders" className={styles.menuLink}>Service Reminders</Link>,
                                 className: styles.menuItem,
                             },
                         ]}
@@ -119,7 +115,7 @@ export default function Sidebar() {
 
             {/* User Footer Bottom Element attached within Sider content directly acting like flex-1 bottom */}
             <div className={styles.footer}>
-                <Avatar size={40} className={styles.avatar} style={{ color: colorPrimary }}>JD</Avatar>
+                <Avatar size={40} className={styles.avatar}>JD</Avatar>
                 <div className={styles.userInfo}>
                     <Text strong className={styles.userName}>Jane Doe</Text>
                     <Text type="secondary" className={styles.userRole}>Pro Member</Text>
@@ -128,3 +124,4 @@ export default function Sidebar() {
         </Sider>
     );
 }
+

@@ -1,0 +1,12 @@
+.container {
+    border-radius: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 24px;
+    background-color: var(--background-surface);
+}
+
+.description {
+    color: var(--text-secondary);
+}

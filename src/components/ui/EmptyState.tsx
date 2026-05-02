@@ -1,25 +1,18 @@
 import React from 'react';
 import { Empty, Card } from 'antd';
 import { EmptyStateProps } from '@/types';
-import { COLORS } from '@/constants/colors';
+import styles from './EmptyState.module.css';
 
 export default function EmptyState({ message, icon }: EmptyStateProps) {
     return (
         <Card
             variant="outlined"
-            style={{
-                borderRadius: '16px',
-                display: 'flex',
-                justifyContent: 'center',
-                alignItems: 'center',
-                padding: '40px 24px',
-                backgroundColor: COLORS.background.surface
-            }}
+            className={styles.container}
         >
             <Empty
                 image={icon || Empty.PRESENTED_IMAGE_SIMPLE}
                 description={
-                    <span style={{ color: COLORS.text.secondary }}>
+                    <span className={styles.description}>
                         {message}
                     </span>
                 }
@@ -27,3 +20,4 @@ export default function EmptyState({ message, icon }: EmptyStateProps) {
         </Card>
     );
 }
+

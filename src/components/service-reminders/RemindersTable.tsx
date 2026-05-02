@@ -6,7 +6,7 @@ import { MoreOutlined, EditOutlined, DeleteOutlined, FileDoneOutlined, SettingOu
 import { ServiceReminder } from '@/types';
 import EmptyState from '@/components/ui/EmptyState';
 import StatusBadge from '@/components/ui/StatusBadge';
-import { COLORS } from '@/constants/colors';
+import styles from './RemindersTable.module.css';
 
 const { Title, Text } = Typography;
 
@@ -33,16 +33,17 @@ export default function RemindersTable({ reminders, onDelete }: RemindersTablePr
             dataIndex: 'service',
             key: 'service',
             render: (text: string, record: ServiceReminder) => (
-                <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                    <div style={{
-                        backgroundColor: `${record.iconColor}20`,
-                        color: record.iconColor,
-                        width: '32px', height: '32px', borderRadius: '8px',
-                        display: 'flex', justifyContent: 'center', alignItems: 'center'
-                    }}>
+                <div className={styles.serviceContainer}>
+                    <div 
+                        className={styles.iconWrapper}
+                        style={{
+                            backgroundColor: `${record.iconColor}20`,
+                            color: record.iconColor,
+                        }}
+                    >
                         {IconMapper[record.iconName] || <BellOutlined />}
                     </div>
-                    <span style={{ fontWeight: '600' }}>{text}</span>
+                    <span className={styles.serviceName}>{text}</span>
                 </div>
             ),
         },
@@ -50,7 +51,7 @@ export default function RemindersTable({ reminders, onDelete }: RemindersTablePr
             title: 'Date',
             dataIndex: 'date',
             key: 'date',
-            render: (text: string) => <span style={{ fontWeight: '500' }}>{text}</span>,
+            render: (text: string) => <span className={styles.dateText}>{text}</span>,
         },
         {
             title: 'Notes',
@@ -78,27 +79,28 @@ export default function RemindersTable({ reminders, onDelete }: RemindersTablePr
                     }}
                     trigger={['click']}
                 >
-                    <Button type="text" icon={<MoreOutlined style={{ fontSize: '18px' }} />} />
+                    <Button type="text" icon={<MoreOutlined className={styles.moreIcon} />} />
                 </Dropdown>
             ),
         },
     ];
 
     return (
-        <Card variant="outlined" style={{ borderRadius: '16px', overflow: 'hidden' }} bodyStyle={{ padding: 0 }}>
-            <div style={{ padding: '24px', borderBottom: `1px solid ${COLORS.border.default}` }}>
-                <Title level={4} style={{ margin: 0, fontWeight: 'bold' }}>Upcoming Reminders</Title>
+        <Card variant="outlined" className={styles.card}>
+            <div className={styles.header}>
+                <Title level={4} className={styles.title}>Upcoming Reminders</Title>
             </div>
             <Table
                 dataSource={reminders}
                 columns={columns}
                 rowKey="id"
                 pagination={false}
-                style={{ borderTop: 'none' }}
+                className={styles.tableContainer}
             />
-            <div style={{ padding: '16px 24px', borderTop: `1px solid ${COLORS.border.default}`, textAlign: 'center' }}>
-                <Button type="link" style={{ color: COLORS.text.secondary }}>View All History</Button>
+            <div className={styles.footer}>
+                <Button type="link" className={styles.viewAllButton}>View All History</Button>
             </div>
         </Card>
     );
 }
+

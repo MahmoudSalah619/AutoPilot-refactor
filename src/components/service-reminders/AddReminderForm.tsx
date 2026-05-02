@@ -5,14 +5,14 @@ import { useForm, Controller } from 'react-hook-form';
 import { Card, Typography, Form, Button, DatePicker, Select, Input } from 'antd';
 import { PlusOutlined, BellOutlined } from '@ant-design/icons';
 import { ServiceReminder, MaintenanceStatus } from '@/types';
-import { COLORS } from '@/constants/colors';
-import dayjs from 'dayjs';
+import styles from './AddReminderForm.module.css';
+import dayjs, { Dayjs } from 'dayjs';
 
 const { Title, Text } = Typography;
 
 interface FormData {
     service: string;
-    date: dayjs.Dayjs | null;
+    date: Dayjs | null;
     notes: string;
 }
 
@@ -48,7 +48,7 @@ export default function AddReminderForm({ onAdd }: AddReminderFormProps) {
                 notes: data.notes || '',
                 status,
                 iconName: 'BellOutlined',
-                iconColor: COLORS.primary
+                iconColor: '#ec5b13' // Using the hex directly since it's a data field
             };
 
             onAdd(entry);
@@ -57,24 +57,24 @@ export default function AddReminderForm({ onAdd }: AddReminderFormProps) {
     };
 
     return (
-        <Card variant="outlined" style={{ borderRadius: '16px', marginBottom: '24px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '24px' }}>
-                <div style={{ backgroundColor: COLORS.background.muted, padding: '8px', borderRadius: '8px', display: 'flex' }}>
-                    <BellOutlined style={{ color: COLORS.primary, fontSize: '18px' }} />
+        <Card variant="outlined" className={styles.card}>
+            <div className={styles.header}>
+                <div className={styles.iconContainer}>
+                    <BellOutlined className={styles.icon} />
                 </div>
                 <div>
-                    <Title level={4} style={{ margin: 0, fontWeight: 'bold' }}>Add New Reminder</Title>
+                    <Title level={4} className={styles.title}>Add New Reminder</Title>
                     <Text type="secondary">Set up your next service alert</Text>
                 </div>
             </div>
 
             <Form layout="vertical" onFinish={handleSubmit(onSubmit)}>
-                <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
+                <div className={styles.formGrid}>
                     <Form.Item
                         label="Service Type"
                         validateStatus={errors.service ? 'error' : ''}
                         help={errors.service?.message}
-                        style={{ flex: 2, minWidth: '200px' }}
+                        className={styles.serviceItem}
                     >
                         <Controller
                             name="service"
@@ -85,7 +85,7 @@ export default function AddReminderForm({ onAdd }: AddReminderFormProps) {
                                     {...field}
                                     options={SERVICE_OPTIONS}
                                     placeholder="Select a service"
-                                    style={{ width: '100%', height: '40px' }}
+                                    className={styles.inputField}
                                 />
                             )}
                         />
@@ -95,7 +95,7 @@ export default function AddReminderForm({ onAdd }: AddReminderFormProps) {
                         label="Date"
                         validateStatus={errors.date ? 'error' : ''}
                         help={errors.date?.message}
-                        style={{ flex: 1, minWidth: '150px' }}
+                        className={styles.dateItem}
                     >
                         <Controller
                             name="date"
@@ -104,7 +104,7 @@ export default function AddReminderForm({ onAdd }: AddReminderFormProps) {
                             render={({ field }) => (
                                 <DatePicker
                                     {...field}
-                                    style={{ width: '100%', height: '40px', borderRadius: '8px' }}
+                                    className={styles.inputField}
                                     format="YYYY-MM-DD"
                                 />
                             )}
@@ -113,7 +113,7 @@ export default function AddReminderForm({ onAdd }: AddReminderFormProps) {
 
                     <Form.Item
                         label="Notes (Optional)"
-                        style={{ flex: 2, minWidth: '200px' }}
+                        className={styles.notesItem}
                     >
                         <Controller
                             name="notes"
@@ -121,19 +121,19 @@ export default function AddReminderForm({ onAdd }: AddReminderFormProps) {
                             render={({ field }) => (
                                 <Input
                                     {...field}
-                                    style={{ width: '100%', height: '40px', borderRadius: '8px' }}
+                                    className={styles.inputField}
                                     placeholder="Any details to remember..."
                                 />
                             )}
                         />
                     </Form.Item>
 
-                    <div style={{ display: 'flex', alignItems: 'flex-end', paddingBottom: '24px' }}>
+                    <div className={styles.submitContainer}>
                         <Button
                             type="primary"
                             htmlType="submit"
                             icon={<PlusOutlined />}
-                            style={{ backgroundColor: COLORS.primary, borderRadius: '8px', height: '40px' }}
+                            className={styles.submitButton}
                         >
                             Set Reminder
                         </Button>
@@ -143,3 +143,4 @@ export default function AddReminderForm({ onAdd }: AddReminderFormProps) {
         </Card>
     );
 }
+

@@ -9,6 +9,7 @@ Auto-generated from all feature plans. Last updated: 2026-03-02
 - [if applicable, e.g., PostgreSQL, CoreData, files or N/A] (003-signup-page)
 - TypeScript 5, React 19, Next.js 15+ + Ant Design v6, Zustand, React Hook Form (003-signup-page)
 - Supabase Auth (Mocked via useAuthStore) (003-signup-page)
+- TypeScript 5+, Next.js 15+, React 19 + Ant Design, `clsx`, CSS Modules (004-refactor-inline-styles)
 
 - TypeScript + Next.js (App Router), Ant Design (ANTD), Zustand, Recharts (001-convert-html-nextjs)
 
@@ -29,9 +30,9 @@ npm test; npm run lint
 TypeScript: Follow standard conventions
 
 ## Recent Changes
+- 004-refactor-inline-styles: Added TypeScript 5+, Next.js 15+, React 19 + Ant Design, `clsx`, CSS Modules
 - 003-signup-page: Added TypeScript 5, React 19, Next.js 15+ + Ant Design v6, Zustand, React Hook Form
 - 003-signup-page: Added [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION] + [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]
-- 002-html-pages-to-react: Added TypeScript 5, React 19, Next.js 16.1.6 + Ant Design v6, react-hook-form (new), @ant-design/icons, SCSS (sass)
 
 
 <!-- MANUAL ADDITIONS START -->

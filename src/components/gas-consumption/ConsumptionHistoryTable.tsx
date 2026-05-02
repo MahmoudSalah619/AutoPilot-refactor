@@ -5,7 +5,7 @@ import { Card, Table, Typography, Button } from 'antd';
 import { DeleteOutlined } from '@ant-design/icons';
 import { GasEntry } from '@/types';
 import EmptyState from '@/components/ui/EmptyState';
-import { COLORS } from '@/constants/colors';
+import styles from './ConsumptionHistoryTable.module.css';
 
 const { Title } = Typography;
 
@@ -24,7 +24,7 @@ export default function ConsumptionHistoryTable({ entries, onDelete }: Consumpti
             title: 'Date',
             dataIndex: 'date',
             key: 'date',
-            render: (text: string) => <span style={{ fontWeight: '500' }}>{text}</span>,
+            render: (text: string) => <span className={styles.dateText}>{text}</span>,
         },
         {
             title: 'Kilometers',
@@ -42,7 +42,7 @@ export default function ConsumptionHistoryTable({ entries, onDelete }: Consumpti
             title: 'Efficiency',
             dataIndex: 'efficiency',
             key: 'efficiency',
-            render: (val: number) => <span style={{ color: COLORS.success, fontWeight: '500' }}>{val.toFixed(1)} km/L</span>,
+            render: (val: number) => <span className={styles.efficiencyText}>{val.toFixed(1)} km/L</span>,
         },
         {
             title: '',
@@ -54,24 +54,25 @@ export default function ConsumptionHistoryTable({ entries, onDelete }: Consumpti
                     danger
                     icon={<DeleteOutlined />}
                     onClick={() => onDelete(record.id)}
-                    style={{ opacity: 0.7 }}
+                    className={styles.deleteButton}
                 />
             ),
         },
     ];
 
     return (
-        <Card variant="outlined" style={{ borderRadius: '16px', overflow: 'hidden' }} bodyStyle={{ padding: 0 }}>
-            <div style={{ padding: '24px', borderBottom: `1px solid ${COLORS.border.default}` }}>
-                <Title level={4} style={{ margin: 0, fontWeight: 'bold' }}>Consumption History</Title>
+        <Card variant="outlined" className={styles.card}>
+            <div className={styles.header}>
+                <Title level={4} className={styles.title}>Consumption History</Title>
             </div>
             <Table
                 dataSource={entries}
                 columns={columns}
                 rowKey="id"
                 pagination={false}
-                style={{ borderTop: 'none', borderRadius: '16px' }}
+                className={styles.table}
             />
         </Card>
     );
 }
+

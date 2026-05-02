@@ -1,0 +1,62 @@
+.card {
+    border-radius: 16px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.card :global(.ant-card-body) {
+    padding: 24px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 24px;
+}
+
+.title {
+    margin: 0;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    display: block;
+    margin-top: 4px;
+}
+
+.stats {
+    text-align: right;
+}
+
+.avgValue {
+    margin: 0;
+    color: var(--primary-color);
+    font-size: 24px;
+}
+
+.avgLabel {
+    color: var(--text-secondary);
+}
+
+.chartContainer {
+    flex: 1;
+    min-height: 150px;
+    position: relative;
+}
+
+.svg {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+.strokePath {
+    stroke: var(--primary-color);
+}

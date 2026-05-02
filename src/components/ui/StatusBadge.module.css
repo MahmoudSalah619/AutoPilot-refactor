@@ -1,0 +1,22 @@
+.badge {
+    border-radius: 12px;
+    font-weight: 600;
+    padding: 2px 10px;
+    border: none;
+    font-size: 12px;
+}
+
+.completed {
+    background-color: var(--status-completed-bg);
+    color: var(--success-color);
+}
+
+.upcoming {
+    background-color: var(--status-upcoming-bg);
+    color: #f59e0b; /* Amber - I should add this to theme.css if used often */
+}
+
+.overdue {
+    background-color: var(--status-overdue-bg);
+    color: var(--error-color);
+}

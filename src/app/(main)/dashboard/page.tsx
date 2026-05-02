@@ -12,7 +12,7 @@ import {
 import { mockDashboardData } from '@/data/mockDashboard';
 import MetricCard from '@/components/dashboard/MetricCard';
 import MainChart from '@/components/dashboard/MainChart';
-import { COLORS } from '@/constants/colors';
+import styles from './dashboard.module.css';
 
 const { Title, Text, Paragraph } = Typography;
 
@@ -20,27 +20,19 @@ export default function DashboardPage() {
     const { metrics, mainChart, recentActivities } = mockDashboardData;
 
     return (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '40px' }}>
+        <div className={styles.pageWrapper}>
 
             {/* Hero Header Section */}
-            <section style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'flex-end',
-                borderBottom: `1px solid ${COLORS.border.light}`,
-                paddingBottom: '24px',
-                flexWrap: 'wrap',
-                gap: '24px'
-            }}>
+            <section className={styles.heroHeader}>
                 <div>
-                    <Title level={1} style={{ fontSize: '36px', fontWeight: 900, marginBottom: '12px', letterSpacing: '-0.5px' }}>
+                    <Title level={1} className={styles.carTitle}>
                         Tesla Model 3
                     </Title>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '16px', fontSize: '14px' }}>
-                        <Text type="secondary" style={{ fontWeight: 600, textTransform: 'uppercase', letterSpacing: '1px', fontSize: '12px' }}>
+                    <div className={styles.carSubHeader}>
+                        <Text type="secondary" className={styles.carModel}>
                             2022 Performance
                         </Text>
-                        <div style={{ height: '16px', width: '1px', backgroundColor: '#cbd5e1' }}></div>
+                        <div className={styles.divider}></div>
                         <Text strong>45,000 km</Text>
                     </div>
                 </div>
@@ -49,16 +41,7 @@ export default function DashboardPage() {
                     type="primary"
                     icon={<FormOutlined />}
                     size="large"
-                    style={{
-                        backgroundColor: COLORS.primary,
-                        borderRadius: '12px',
-                        height: '48px',
-                        padding: '0 32px',
-                        fontWeight: 'bold',
-                        textTransform: 'uppercase',
-                        letterSpacing: '1px',
-                        boxShadow: '0 8px 30px rgba(236, 91, 19, 0.3)'
-                    }}
+                    className={styles.updateButton}
                 >
                     Update Kilometers
                 </Button>
@@ -66,13 +49,13 @@ export default function DashboardPage() {
 
             <Row gutter={[40, 40]}>
                 {/* Left Column (Alerts & Charts) */}
-                <Col xs={24} lg={16} style={{ display: 'flex', flexDirection: 'column', gap: '40px' }}>
+                <Col xs={24} lg={16} className={styles.leftColumn}>
 
                     {/* Upcoming Maintenance */}
                     <div>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '24px' }}>
-                            <CalendarOutlined style={{ color: COLORS.primary, fontSize: '20px' }} />
-                            <Title level={4} style={{ margin: 0, fontWeight: 'bold' }}>Upcoming Maintenance</Title>
+                        <div className={styles.sectionHeader}>
+                            <CalendarOutlined className={styles.sectionIconPrimary} />
+                            <Title level={4} className={styles.sectionTitle}>Upcoming Maintenance</Title>
                         </div>
 
                         <Row gutter={[16, 16]}>
@@ -98,44 +81,26 @@ export default function DashboardPage() {
                 </Col>
 
                 {/* Right Column (Logs & Tips) */}
-                <Col xs={24} lg={8} style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+                <Col xs={24} lg={8} className={styles.rightColumn}>
 
                     {/* Recent Logs List */}
                     <div>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '24px' }}>
-                            <HistoryOutlined style={{ color: COLORS.text.placeholder, fontSize: '20px' }} />
-                            <Title level={4} style={{ margin: 0, fontWeight: 'bold' }}>Recent Logs</Title>
+                        <div className={styles.sectionHeader}>
+                            <HistoryOutlined className={styles.sectionIconMuted} />
+                            <Title level={4} className={styles.sectionTitle}>Recent Logs</Title>
                         </div>
 
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                        <div className={styles.activityList}>
                             {recentActivities.map((activity, index) => (
-                                <div key={activity.id} style={{
-                                    padding: '20px',
-                                    backgroundColor: COLORS.background.surface,
-                                    borderRadius: '16px',
-                                    boxShadow: '0 1px 2px 0 rgba(0, 0, 0, 0.05)',
-                                    border: `1px solid ${COLORS.background.muted}`,
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    gap: '16px'
-                                }}>
-                                    <div style={{
-                                        width: '40px',
-                                        height: '40px',
-                                        borderRadius: '50%',
-                                        backgroundColor: 'rgba(34, 197, 94, 0.1)',
-                                        color: '#16a34a',
-                                        display: 'flex',
-                                        alignItems: 'center',
-                                        justifyContent: 'center'
-                                    }}>
+                                <div key={activity.id} className={styles.activityItem}>
+                                    <div className={styles.activityIconWrapper}>
                                         <CheckCircleOutlined />
                                     </div>
-                                    <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
-                                        <Text strong style={{ fontSize: '14px' }}>{activity.description}</Text>
-                                        <Text type="secondary" style={{ fontSize: '12px' }}>{activity.timestamp}</Text>
+                                    <div className={styles.activityContent}>
+                                        <Text strong className={styles.activityDescription}>{activity.description}</Text>
+                                        <Text type="secondary" className={styles.activityTimestamp}>{activity.timestamp}</Text>
                                     </div>
-                                    <Text type="secondary" strong style={{ fontSize: '12px' }}>
+                                    <Text type="secondary" strong className={styles.activityAmount}>
                                         {/* Mock static pricing to mimic HTML */}
                                         ${[85, 40, 320][index] || 100}.00
                                     </Text>
@@ -146,23 +111,17 @@ export default function DashboardPage() {
                         <Button
                             block
                             type="dashed"
-                            style={{ marginTop: '24px', height: '56px', borderRadius: '16px', fontWeight: 600, color: COLORS.text.muted }}
+                            className={styles.viewHistoryButton}
                         >
                             View Full History
                         </Button>
                     </div>
 
                     {/* Pro Tip Callout */}
-                    <div style={{
-                        backgroundColor: 'rgba(236, 91, 19, 0.05)',
-                        padding: '24px',
-                        borderRadius: '24px',
-                        border: '1px solid rgba(236, 91, 19, 0.1)',
-                        marginTop: '16px'
-                    }}>
-                        <BulbOutlined style={{ color: COLORS.primary, fontSize: '24px', marginBottom: '12px' }} />
-                        <Title level={5} style={{ color: COLORS.primary, margin: 0, marginBottom: '8px', fontWeight: 'bold' }}>Pro Tip</Title>
-                        <Paragraph style={{ color: COLORS.text.secondary, fontSize: '12px', lineHeight: 1.6, margin: 0 }}>
+                    <div className={styles.tipCard}>
+                        <BulbOutlined className={styles.tipIcon} />
+                        <Title level={5} className={styles.tipTitle}>Pro Tip</Title>
+                        <Paragraph className={styles.tipText}>
                             Rotating your tires every 8,000 km can extend their lifespan by up to 20%. You are 1,200 km away from your next rotation.
                         </Paragraph>
                     </div>
@@ -173,3 +132,4 @@ export default function DashboardPage() {
         </div>
     );
 }
+

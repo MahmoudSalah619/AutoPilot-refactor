@@ -6,7 +6,7 @@ import { DeleteOutlined, EditOutlined, ToolOutlined, SettingOutlined, WarningOut
 import { MaintenanceRecord } from '@/types';
 import EmptyState from '@/components/ui/EmptyState';
 import StatusBadge from '@/components/ui/StatusBadge';
-import { COLORS } from '@/constants/colors';
+import styles from './MaintenanceTable.module.css';
 
 const { Title } = Typography;
 
@@ -37,16 +37,17 @@ export default function MaintenanceTable({ initialRecords }: MaintenanceTablePro
             dataIndex: 'service',
             key: 'service',
             render: (text: string, record: MaintenanceRecord) => (
-                <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                    <div style={{
-                        backgroundColor: `${record.iconColor}20`,
-                        color: record.iconColor,
-                        width: '32px', height: '32px', borderRadius: '8px',
-                        display: 'flex', justifyContent: 'center', alignItems: 'center'
-                    }}>
+                <div className={styles.serviceColumn}>
+                    <div 
+                        className={styles.iconWrapper}
+                        style={{
+                            backgroundColor: `${record.iconColor}20`,
+                            color: record.iconColor,
+                        }}
+                    >
                         {IconMapper[record.iconName] || <SettingOutlined />}
                     </div>
-                    <span style={{ fontWeight: '600' }}>{text}</span>
+                    <span className={styles.serviceText}>{text}</span>
                 </div>
             ),
         },
@@ -86,7 +87,7 @@ export default function MaintenanceTable({ initialRecords }: MaintenanceTablePro
             // Simplified for React: always show buttons (CSS group-hover requires stylesheets)
             render: (_: any, record: MaintenanceRecord) => (
                 <Space size="middle">
-                    <Button type="text" icon={<EditOutlined />} style={{ color: COLORS.text.secondary }} />
+                    <Button type="text" icon={<EditOutlined />} className={styles.editButton} />
                     <Button type="text" danger icon={<DeleteOutlined />} onClick={() => handleDelete(record.id)} />
                 </Space>
             ),
@@ -94,17 +95,18 @@ export default function MaintenanceTable({ initialRecords }: MaintenanceTablePro
     ];
 
     return (
-        <Card variant="outlined" style={{ borderRadius: '16px', overflow: 'hidden' }} bodyStyle={{ padding: 0 }}>
-            <div style={{ padding: '24px', borderBottom: `1px solid ${COLORS.border.default}` }}>
-                <Title level={4} style={{ margin: 0, fontWeight: 'bold' }}>Service History</Title>
+        <Card variant="outlined" className={styles.card}>
+            <div className={styles.header}>
+                <Title level={4} className={styles.title}>Service History</Title>
             </div>
             <Table
                 dataSource={records}
                 columns={columns}
                 rowKey="id"
                 pagination={false}
-                style={{ borderTop: 'none' }}
+                className={styles.table}
             />
         </Card>
     );
 }
+

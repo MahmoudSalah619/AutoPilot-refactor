@@ -1,6 +1,5 @@
-import React from 'react';
 import { Card } from 'antd';
-import { COLORS } from '@/constants/colors';
+import styles from './EfficiencyChart.module.css';
 
 interface ChartPoint {
     x: number;
@@ -23,26 +22,25 @@ export default function EfficiencyChart({ points, avgKmL }: EfficiencyChartProps
     return (
         <Card
             variant="outlined"
-            style={{ borderRadius: '16px', height: '100%', display: 'flex', flexDirection: 'column' }}
-            bodyStyle={{ padding: '24px', flex: 1, display: 'flex', flexDirection: 'column' }}
+            className={styles.card}
         >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '24px' }}>
+            <div className={styles.header}>
                 <div>
-                    <h4 style={{ margin: 0, fontWeight: 'bold', fontSize: '20px' }}>Efficiency Trend</h4>
-                    <span style={{ color: COLORS.text.secondary, display: 'block', marginTop: '4px' }}>Last 6 months</span>
+                    <h4 className={styles.title}>Efficiency Trend</h4>
+                    <span className={styles.subtitle}>Last 6 months</span>
                 </div>
-                <div style={{ textAlign: 'right' }}>
-                    <h3 style={{ margin: 0, color: COLORS.primary, fontSize: '24px' }}>{avgKmL.toFixed(1)}</h3>
-                    <span style={{ color: COLORS.text.secondary }}>Avg km/L</span>
+                <div className={styles.stats}>
+                    <h3 className={styles.avgValue}>{avgKmL.toFixed(1)}</h3>
+                    <span className={styles.avgLabel}>Avg km/L</span>
                 </div>
             </div>
 
-            <div style={{ flex: 1, minHeight: '150px', position: 'relative' }}>
-                <svg width="100%" height="100%" viewBox="0 0 300 120" preserveAspectRatio="none" style={{ position: 'absolute', bottom: 0, left: 0 }}>
+            <div className={styles.chartContainer}>
+                <svg width="100%" height="100%" viewBox="0 0 300 120" preserveAspectRatio="none" className={styles.svg}>
                     <defs>
                         <linearGradient id="efficiencyGradient" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stopColor={COLORS.primary} stopOpacity={0.2} />
-                            <stop offset="100%" stopColor={COLORS.primary} stopOpacity={0} />
+                            <stop offset="0%" stopColor="var(--primary-color)" stopOpacity={0.2} />
+                            <stop offset="100%" stopColor="var(--primary-color)" stopOpacity={0} />
                         </linearGradient>
                     </defs>
                     {pathD && (
@@ -50,7 +48,7 @@ export default function EfficiencyChart({ points, avgKmL }: EfficiencyChartProps
                             {/* Fill */}
                             <path d={`${pathD} L 300 120 L 0 120 Z`} fill="url(#efficiencyGradient)" />
                             {/* Stroke */}
-                            <path d={pathD} fill="none" stroke={COLORS.primary} strokeWidth="3" strokeLinecap="round" />
+                            <path d={pathD} fill="none" className={styles.strokePath} strokeWidth="3" strokeLinecap="round" />
                         </>
                     )}
                 </svg>
@@ -58,3 +56,4 @@ export default function EfficiencyChart({ points, avgKmL }: EfficiencyChartProps
         </Card>
     );
 }
+
