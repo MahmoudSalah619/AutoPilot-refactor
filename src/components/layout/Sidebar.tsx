@@ -10,14 +10,18 @@ import {
     CustomerServiceOutlined,
     InfoCircleOutlined,
     HeartOutlined,
-    HomeOutlined
+    HomeOutlined,
+    UserOutlined
 } from '@ant-design/icons';
 import styles from './Sidebar.module.css';
+import { useProfileStore } from '@/store/useProfileStore';
+
 
 const { Sider } = Layout;
 const { Title, Text } = Typography;
 
 export default function Sidebar() {
+    const { user } = useProfileStore();
     return (
         <Sider
             width={288}
@@ -108,20 +112,32 @@ export default function Sidebar() {
                                 label: 'Donate',
                                 className: styles.menuItem,
                             },
+                            {
+                                key: '9',
+                                icon: <UserOutlined />,
+                                label: <Link href="/profile" className={styles.menuLink}>Profile</Link>,
+                                className: styles.menuItem,
+                            },
                         ]}
                     />
                 </div>
             </div>
 
+
             {/* User Footer Bottom Element attached within Sider content directly acting like flex-1 bottom */}
-            <div className={styles.footer}>
-                <Avatar size={40} className={styles.avatar}>JD</Avatar>
-                <div className={styles.userInfo}>
-                    <Text strong className={styles.userName}>Jane Doe</Text>
-                    <Text type="secondary" className={styles.userRole}>Pro Member</Text>
+            <Link href="/profile" className={styles.footerLink}>
+                <div className={styles.footer}>
+                    <Avatar size={40} className={styles.avatar}>
+                        {user.fullName ? user.fullName[0] : 'U'}
+                    </Avatar>
+                    <div className={styles.userInfo}>
+                        <Text strong className={styles.userName}>{user.fullName}</Text>
+                        <Text type="secondary" className={styles.userRole}>Pro Member</Text>
+                    </div>
                 </div>
-            </div>
+            </Link>
         </Sider>
+
     );
 }
 

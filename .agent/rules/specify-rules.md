@@ -10,6 +10,10 @@ Auto-generated from all feature plans. Last updated: 2026-03-02
 - TypeScript 5, React 19, Next.js 15+ + Ant Design v6, Zustand, React Hook Form (003-signup-page)
 - Supabase Auth (Mocked via useAuthStore) (003-signup-page)
 - TypeScript 5+, Next.js 15+, React 19 + Ant Design, `clsx`, CSS Modules (004-refactor-inline-styles)
+- TypeScript 5+ + Next.js 15, React 19, Ant Design, Zustand, React Hook Form, Zod. (005-user-profile-page)
+- LocalStorage (via Zustand persist middleware) (005-user-profile-page)
+- TypeScript / Next.js 15+ / React 19 + `antd`, `zustand`, `react-hook-form`, `zod`, `sass` (006-profile-redesign)
+- Mock JSON (in `src/lib/mock-data.ts`) (006-profile-redesign)
 
 - TypeScript + Next.js (App Router), Ant Design (ANTD), Zustand, Recharts (001-convert-html-nextjs)
 
@@ -30,9 +34,9 @@ npm test; npm run lint
 TypeScript: Follow standard conventions
 
 ## Recent Changes
-- 004-refactor-inline-styles: Added TypeScript 5+, Next.js 15+, React 19 + Ant Design, `clsx`, CSS Modules
-- 003-signup-page: Added TypeScript 5, React 19, Next.js 15+ + Ant Design v6, Zustand, React Hook Form
-- 003-signup-page: Added [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION] + [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]
+- 006-profile-redesign: Added TypeScript / Next.js 15+ / React 19 + `antd`, `zustand`, `react-hook-form`, `zod`, `sass`
+- 005-user-profile-page: Added TypeScript 5+ + Next.js 15, React 19, Ant Design, Zustand, React Hook Form, Zod.
+- 005-user-profile-page: Added [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION] + [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]
 
 
 <!-- MANUAL ADDITIONS START -->

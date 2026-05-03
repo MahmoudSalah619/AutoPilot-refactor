@@ -6,6 +6,7 @@ import { SearchOutlined, BellOutlined } from '@ant-design/icons';
 import { useAuthStore } from '@/store/useAuthStore';
 import styles from './styles.module.scss';
 import { COLORS } from '@/constants/colors';
+import clsx from 'clsx';
 
 const { Header } = Layout;
 
@@ -15,8 +16,11 @@ export default function Navbar() {
 
     return (
         <Header className={styles.header}>
+            {/* Mobile Logo */}
+            <div className="md:hidden text-xl font-bold text-[#EC5B13] font-domine">AutoPilot Zen</div>
+
             {/* Search Bar */}
-            <div className={styles.searchBar}>
+            <div className={clsx(styles.searchBar, "hidden md:flex")}>
                 <SearchOutlined className={styles.searchIcon} />
                 <Input
                     placeholder="Search maintenance history..."

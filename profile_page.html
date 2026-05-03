@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AutoPilot Zen - Profile</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Domine:wght@400;700;900&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "primary": "#EC5B13",
+          "background-light": "#f8f6f6",
+          "background-dark": "#221610",
+        },
+        fontFamily: {
+          "headline": ["Domine"],
+          "display": ["Domine"],
+          "body": ["Inter"],
+          "label": ["Inter"]
+        },
+        borderRadius: {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+      },
+    },
+  }
+</script>
+<style>
+  body {
+    font-family: 'Inter', sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6, .font-domine {
+    font-family: 'Domine', serif;
+  }
+  [role="tabpanel"].hidden {
+    display: none;
+  }
+</style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col md:flex-row">
+<!-- SideNavBar (Web) -->
+<nav class="hidden md:flex fixed left-0 top-0 h-full flex-col z-40 h-screen w-64 border-r rounded-r-lg border-slate-100 shadow-xl bg-white">
+<div class="p-6">
+<div class="text-2xl font-black text-[#EC5B13] mb-6 font-domine">AutoPilot Zen</div>
+<div class="text-xs font-medium text-slate-500 uppercase tracking-wider mb-4">Vehicle Management</div>
+<ul class="space-y-1">
+<li>
+<a class="flex items-center text-slate-500 pl-4 py-3 hover:pl-5 hover:bg-slate-50 hover:text-[#EC5B13] transition-all rounded-md font-domine" href="#">
+<span class="material-symbols-outlined mr-3">dashboard</span>
+            Dashboard
+          </a>
+</li>
+<li>
+<a class="flex items-center text-slate-500 pl-4 py-3 hover:pl-5 hover:bg-slate-50 hover:text-[#EC5B13] transition-all rounded-md font-domine" href="#">
+<span class="material-symbols-outlined mr-3">directions_car</span>
+            Vehicles
+          </a>
+</li>
+<li>
+<a class="flex items-center text-slate-500 pl-4 py-3 hover:pl-5 hover:bg-slate-50 hover:text-[#EC5B13] transition-all rounded-md font-domine" href="#">
+<span class="material-symbols-outlined mr-3">build</span>
+            Maintenance
+          </a>
+</li>
+<li>
+<a class="flex items-center text-slate-500 pl-4 py-3 hover:pl-5 hover:bg-slate-50 hover:text-[#EC5B13] transition-all rounded-md font-domine" href="#">
+<span class="material-symbols-outlined mr-3">history</span>
+            History
+          </a>
+</li>
+<li>
+<a class="flex items-center text-[#EC5B13] font-bold border-l-4 border-[#EC5B13] pl-4 py-3 bg-orange-50 transition-all font-domine rounded-r-md" href="#">
+<span class="material-symbols-outlined mr-3" style="font-variation-settings: 'FILL' 1;">person</span>
+            Profile
+          </a>
+</li>
+</ul>
+</div>
+<div class="mt-auto p-6">
+<button class="w-full bg-[#EC5B13] hover:bg-[#d44d0f] text-white font-medium py-2 px-4 rounded-lg transition-colors mb-6 font-domine flex justify-center items-center">
+<span class="material-symbols-outlined mr-2 text-sm">add</span> Add Vehicle
+      </button>
+<ul class="space-y-1 border-t border-slate-100 pt-4">
+<li>
+<a class="flex items-center text-slate-500 pl-4 py-3 hover:pl-5 hover:bg-slate-50 hover:text-[#EC5B13] transition-all rounded-md font-domine" href="#">
+<span class="material-symbols-outlined mr-3">help</span>
+            Support
+          </a>
+</li>
+<li>
+<a class="flex items-center text-slate-500 pl-4 py-3 hover:pl-5 hover:bg-slate-50 hover:text-[#EC5B13] transition-all rounded-md font-domine" href="#">
+<span class="material-symbols-outlined mr-3">logout</span>
+            Sign Out
+          </a>
+</li>
+</ul>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-64 flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center w-full px-6 py-3 border-b bg-white border-slate-200 shadow-sm z-30 sticky top-0">
+<div class="flex items-center md:hidden">
+<div class="text-xl font-bold text-[#EC5B13] font-domine">AutoPilot Zen</div>
+</div>
+<div class="hidden md:flex items-center flex-1">
+<h1 class="text-xl font-bold text-slate-800 font-domine">Profile Summary</h1>
+</div>
+<div class="flex items-center space-x-4">
+<button class="text-slate-600 hover:text-[#EC5B13] transition-all duration-200 ease-in-out">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-slate-600 hover:text-[#EC5B13] transition-all duration-200 ease-in-out">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<img alt="User avatar" class="w-8 h-8 rounded-full object-cover border-2 border-white shadow-sm" src="https://lh3.googleusercontent.com/aida/ADBb0uiAZ6RW6DBW_U9G-k333ktHLSwRMFo1tlCI3JY5XxicYAYCuYBXelRVln3dvFq7d8dMKTUHa4teHi6tCQ3Yaa_1DqgXTtogmcSSTpmek7RgKoiethNmB7Wh-aazQLtlZiuG1uKSYK42IbG1lU7ti5fOxphQGlUSIR5v3CnIsQg6Sex72yP06rrhv-qO4cV5NqkqPfYxqeroOAPc3a5DWorStpPvBaOW6ZpXTmnG3jlSlQeP-qMyO-AzDtZv380ux6tqsGqgnk_Eiw"/>
+</div>
+</header>
+<div class="p-6 md:p-10 max-w-5xl mx-auto w-full flex-1">
+<!-- Profile Header Card -->
+<div class="bg-white rounded-xl shadow-sm border border-slate-100 p-8 mb-8 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-64 h-64 bg-orange-50 rounded-full blur-3xl opacity-50 -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
+<div class="flex flex-col md:flex-row items-start md:items-center gap-6 relative z-10">
+<img alt="User Profile Image Large" class="w-24 h-24 rounded-full object-cover border-4 border-white shadow-md" src="https://lh3.googleusercontent.com/aida/ADBb0uiAZ6RW6DBW_U9G-k333ktHLSwRMFo1tlCI3JY5XxicYAYCuYBXelRVln3dvFq7d8dMKTUHa4teHi6tCQ3Yaa_1DqgXTtogmcSSTpmek7RgKoiethNmB7Wh-aazQLtlZiuG1uKSYK42IbG1lU7ti5fOxphQGlUSIR5v3CnIsQg6Sex72yP06rrhv-qO4cV5NqkqPfYxqeroOAPc3a5DWorStpPvBaOW6ZpXTmnG3jlSlQeP-qMyO-AzDtZv380ux6tqsGqgnk_Eiw"/>
+<div class="flex-1">
+<h2 class="text-3xl font-bold text-slate-800 font-domine mb-1">Alex Mercer</h2>
+<p class="text-slate-500 flex items-center flex-wrap gap-x-4 gap-y-1 mb-4">
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-sm">mail</span> alex.mercer@example.com</span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-sm">phone</span> +1 (555) 123-4567</span>
+</p>
+<div class="flex gap-3">
+<button class="px-4 py-2 bg-orange-50 text-[#EC5B13] hover:bg-orange-100 rounded-lg text-sm font-medium transition-colors border border-orange-100">Edit Profile</button>
+<button class="px-4 py-2 bg-slate-50 text-slate-600 hover:bg-slate-100 rounded-lg text-sm font-medium transition-colors border border-slate-200">Change Password</button>
+</div>
+</div>
+<div class="mt-6 md:mt-0 text-left md:text-right border-t md:border-t-0 md:border-l border-slate-100 pt-6 md:pt-0 md:pl-6">
+<div class="text-sm text-slate-500 mb-1">Account Status</div>
+<div class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">Active</div>
+<div class="text-sm text-slate-500 mt-3 mb-1">Member Since</div>
+<div class="font-medium text-slate-800">Oct 2023</div>
+</div>
+</div>
+</div>
+<!-- Tab Navigation -->
+<div class="mb-8 border-b border-slate-200">
+<nav class="flex space-x-8" role="tablist">
+<button class="py-4 px-1 border-b-2 border-[#EC5B13] font-medium text-sm text-[#EC5B13] flex items-center gap-2" id="tab-personal" onclick="switchTab('personal')" role="tab">
+<span class="material-symbols-outlined text-lg">person</span> Personal Information
+        </button>
+<button class="py-4 px-1 border-b-2 border-transparent font-medium text-sm text-slate-500 hover:text-slate-700 hover:border-slate-300 flex items-center gap-2" id="tab-vehicles" onclick="switchTab('vehicles')" role="tab">
+<span class="material-symbols-outlined text-lg">directions_car</span> My Vehicles
+        </button>
+<button class="py-4 px-1 border-b-2 border-transparent font-medium text-sm text-slate-500 hover:text-slate-700 hover:border-slate-300 flex items-center gap-2" id="tab-preferences" onclick="switchTab('preferences')" role="tab">
+<span class="material-symbols-outlined text-lg">tune</span> Preferences
+        </button>
+</nav>
+</div>
+<!-- Tab Content: Personal Information -->
+<div id="panel-personal" role="tabpanel">
+<section class="bg-white rounded-xl shadow-sm border border-slate-100 p-8">
+<h3 class="text-xl font-bold text-slate-800 font-domine mb-8 pb-4 border-b border-slate-100 flex items-center gap-2">
+<span class="material-symbols-outlined text-[#EC5B13]">account_circle</span> Personal Details
+        </h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div>
+<label class="block text-sm font-semibold text-slate-500 mb-2">First Name</label>
+<div class="text-slate-800 font-medium p-3.5 bg-slate-50 rounded-lg border border-slate-200">Alex</div>
+</div>
+<div>
+<label class="block text-sm font-semibold text-slate-500 mb-2">Last Name</label>
+<div class="text-slate-800 font-medium p-3.5 bg-slate-50 rounded-lg border border-slate-200">Mercer</div>
+</div>
+<div>
+<label class="block text-sm font-semibold text-slate-500 mb-2">Email Address</label>
+<div class="text-slate-800 font-medium p-3.5 bg-slate-50 rounded-lg border border-slate-200">alex.mercer@example.com</div>
+</div>
+<div>
+<label class="block text-sm font-semibold text-slate-500 mb-2">Phone Number</label>
+<div class="text-slate-800 font-medium p-3.5 bg-slate-50 rounded-lg border border-slate-200">+1 (555) 123-4567</div>
+</div>
+<div class="md:col-span-2">
+<label class="block text-sm font-semibold text-slate-500 mb-2">Physical Address</label>
+<div class="text-slate-800 font-medium p-3.5 bg-slate-50 rounded-lg border border-slate-200 leading-relaxed">
+              123 Innovation Drive, Suite 400<br/>San Francisco, CA 94105
+            </div>
+</div>
+</div>
+</section>
+</div>
+<!-- Tab Content: My Vehicles -->
+<div class="hidden" id="panel-vehicles" role="tabpanel">
+<div class="space-y-8">
+<!-- Primary Vehicle Detail Card -->
+<section class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
+<div class="p-8 pb-0 flex justify-between items-center">
+<h3 class="text-xl font-bold text-slate-800 font-domine flex items-center gap-2">
+<span class="material-symbols-outlined text-[#EC5B13]">stars</span> Primary Vehicle
+            </h3>
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-green-100 text-green-700 uppercase tracking-wider">Operational</span>
+</div>
+<div class="p-8">
+<div class="flex flex-col lg:flex-row gap-10">
+<div class="lg:w-1/2">
+<img alt="2023 Tesla Model 3" class="w-full h-64 object-cover rounded-xl shadow-md border border-slate-100" src="https://lh3.googleusercontent.com/aida/ADBb0ujogEUaiE7I5XgtQNOEyh51fyuKm2fn8Rq3UwpUTY_MfRj1ZKR0Uhe7T1gX1lz4s5f_aoVfMAquCAM73CdX8RvmibJvZ_zK2ncg5Z-xdhub-lUOuLIluiKrJfyHK_t49uXYdbbVLvmW73pdssOK5iO3sO48GR1WE7Gcc3S2WLfx28zvJokjMlJ4Jui4ODXwgX-Leot-LkqLrtHeRWgrBASdtmELmOxeGV9eQK8aMgksvEdO9launi6WUWpqmwzdcUIUKYrzz9MGpuw"/>
+</div>
+<div class="lg:w-1/2 flex flex-col justify-center">
+<div class="flex items-center gap-3 mb-2">
+<h4 class="text-2xl font-bold text-slate-900 font-domine">2023 Tesla Model 3</h4>
+<span class="bg-blue-50 text-blue-600 text-xs font-bold px-2 py-0.5 rounded border border-blue-100 uppercase">EV</span>
+</div>
+<p class="text-slate-500 font-mono text-sm mb-6">VIN: 5YJ3E1EA0NFXXXXXX</p>
+<div class="grid grid-cols-2 gap-y-6 gap-x-4">
+<div>
+<div class="text-xs font-semibold text-slate-400 uppercase mb-1">License Plate</div>
+<div class="text-lg font-bold text-slate-800 font-mono">ZEN 001</div>
+</div>
+<div>
+<div class="text-xs font-semibold text-slate-400 uppercase mb-1">Last Service</div>
+<div class="text-lg font-bold text-slate-800">Oct 12, 2023</div>
+</div>
+<div>
+<div class="text-xs font-semibold text-slate-400 uppercase mb-1">Current Odometer</div>
+<div class="text-lg font-bold text-slate-800">12,450 mi</div>
+</div>
+<div>
+<div class="text-xs font-semibold text-slate-400 uppercase mb-1">Software</div>
+<div class="text-lg font-bold text-slate-800">v11.1 (2023.38)</div>
+</div>
+</div>
+<div class="mt-8 flex gap-3">
+<button class="px-6 py-2.5 bg-slate-900 text-white rounded-lg text-sm font-medium hover:bg-slate-800 transition-colors">Vehicle Settings</button>
+<button class="px-6 py-2.5 bg-white border border-slate-200 text-slate-600 rounded-lg text-sm font-medium hover:bg-slate-50 transition-colors">View Logs</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Your Fleet Section -->
+<section class="bg-white rounded-xl shadow-sm border border-slate-100 p-8">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-xl font-bold text-slate-800 font-domine flex items-center gap-2">
+<span class="material-symbols-outlined text-[#EC5B13]">list_alt</span> Your Fleet
+            </h3>
+<button class="flex items-center gap-2 px-4 py-2 bg-[#EC5B13] text-white rounded-lg text-sm font-semibold hover:bg-[#d44d0f] transition-colors shadow-sm">
+<span class="material-symbols-outlined text-sm">add</span> Add Vehicle
+            </button>
+</div>
+<div class="space-y-4">
+<div class="flex items-center p-4 bg-slate-50 rounded-lg border border-slate-100 group hover:border-orange-200 transition-all">
+<div class="w-16 h-12 bg-white rounded border border-slate-200 overflow-hidden mr-4">
+<img alt="Vehicle Thumbnail" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ADBb0ujogEUaiE7I5XgtQNOEyh51fyuKm2fn8Rq3UwpUTY_MfRj1ZKR0Uhe7T1gX1lz4s5f_aoVfMAquCAM73CdX8RvmibJvZ_zK2ncg5Z-xdhub-lUOuLIluiKrJfyHK_t49uXYdbbVLvmW73pdssOK5iO3sO48GR1WE7Gcc3S2WLfx28zvJokjMlJ4Jui4ODXwgX-Leot-LkqLrtHeRWgrBASdtmELmOxeGV9eQK8aMgksvEdO9launi6WUWpqmwzdcUIUKYrzz9MGpuw"/>
+</div>
+<div class="flex-1">
+<h5 class="font-bold text-slate-800">2021 Rivian R1S</h5>
+<p class="text-xs text-slate-500">License: ADVENTR1</p>
+</div>
+<button class="px-3 py-1.5 text-xs font-semibold text-[#EC5B13] border border-orange-200 rounded-md hover:bg-orange-50 transition-colors">Set as Primary</button>
+</div>
+<div class="flex items-center p-4 bg-slate-50 rounded-lg border border-slate-100 group hover:border-orange-200 transition-all">
+<div class="w-16 h-12 bg-white rounded border border-slate-200 flex items-center justify-center mr-4">
+<span class="material-symbols-outlined text-slate-400">directions_car</span>
+</div>
+<div class="flex-1">
+<h5 class="font-bold text-slate-800">2022 Porsche Taycan</h5>
+<p class="text-xs text-slate-500">License: ELCTR911</p>
+</div>
+<button class="px-3 py-1.5 text-xs font-semibold text-[#EC5B13] border border-orange-200 rounded-md hover:bg-orange-50 transition-colors">Set as Primary</button>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- Tab Content: Preferences -->
+<div class="hidden" id="panel-preferences" role="tabpanel">
+<section class="bg-white rounded-xl shadow-sm border border-slate-100 p-8">
+<h3 class="text-xl font-bold text-slate-800 font-domine mb-8 pb-4 border-b border-slate-100 flex items-center gap-2">
+<span class="material-symbols-outlined text-[#EC5B13]">tune</span> Notification Preferences
+        </h3>
+<div class="space-y-6">
+<div class="flex items-center justify-between p-5 bg-slate-50 rounded-xl border border-slate-100">
+<div>
+<h4 class="font-bold text-slate-800">Push Notifications</h4>
+<p class="text-sm text-slate-500">Real-time alerts for vehicle health, charging status, and maintenance.</p>
+</div>
+<button aria-checked="true" class="bg-[#EC5B13] relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out" role="switch">
+<span class="translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow transition duration-200 ease-in-out"></span>
+</button>
+</div>
+<div class="flex items-center justify-between p-5 bg-slate-50 rounded-xl border border-slate-100">
+<div>
+<h4 class="font-bold text-slate-800">Email Summaries</h4>
+<p class="text-sm text-slate-500">Weekly reports detailing your fleet's efficiency and environmental impact.</p>
+</div>
+<button aria-checked="false" class="bg-slate-200 relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out" role="switch">
+<span class="translate-x-0 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow transition duration-200 ease-in-out"></span>
+</button>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+<script>
+  function switchTab(tabId) {
+    // Hide all panels
+    const panels = document.querySelectorAll('[role="tabpanel"]');
+    panels.forEach(panel => panel.classList.add('hidden'));
+    
+    // Deactivate all tabs
+    const tabs = document.querySelectorAll('[role="tab"]');
+    tabs.forEach(tab => {
+      tab.classList.remove('border-[#EC5B13]', 'text-[#EC5B13]');
+      tab.classList.add('border-transparent', 'text-slate-500');
+    });
+    
+    // Show selected panel
+    document.getElementById('panel-' + tabId).classList.remove('hidden');
+    
+    // Activate selected tab
+    const activeTab = document.getElementById('tab-' + tabId);
+    activeTab.classList.remove('border-transparent', 'text-slate-500');
+    activeTab.classList.add('border-[#EC5B13]', 'text-[#EC5B13]');
+  }
+</script>
+</body></html>

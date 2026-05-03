@@ -87,3 +87,30 @@ export interface EmptyStateProps {
 export interface StatusBadgeProps {
   status: MaintenanceStatus;
 }
+
+// Profile Redesign Models
+export interface UserProfile {
+  id: string;
+  fullName: string;
+  email: string;
+  phone: string;
+  address: string;
+  avatarUrl: string;
+  memberSince: string;
+  accountStatus: 'Active' | 'Inactive';
+}
+
+export interface Vehicle {
+  id: string;
+  make: string;
+  model: string;
+  year: number;
+  vin: string;
+  licensePlate: string;
+  mileage: number;
+  lastService: string;
+  softwareVersion: string;
+  isEv: boolean;
+  carImage: string;
+  isPrimary: boolean;
+}

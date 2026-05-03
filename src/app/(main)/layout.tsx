@@ -11,10 +11,10 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
     return (
         <Layout style={{ minHeight: '100vh', flexDirection: 'row' }}>
             <Sidebar />
-            <Layout style={{ backgroundColor: COLORS.background.subtle, display: 'flex', flexDirection: 'column' }}>
+            <Layout style={{ backgroundColor: '#f8f6f6', display: 'flex', flexDirection: 'column' }}>
                 <Navbar />
-                <Layout.Content style={{ flex: 1, padding: '40px', overflowY: 'auto' }}>
-                    <div style={{ margin: '0 auto' }}>
+                <Layout.Content style={{ flex: 1, padding: '0', overflowY: 'auto' }}>
+                    <div className="w-full h-full">
                         {children}
                     </div>
                 </Layout.Content>
